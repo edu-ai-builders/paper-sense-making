@@ -9,19 +9,19 @@
 :root {
   --cream: #f5f0e8;
   --cream-dark: #ede7d9;
-  --ink: #1a1814;
+  --ink: #1a1410;
   --ink-light: #4a4640;
   --ink-muted: #8a847c;
   --accent: #c17f3e;
   --accent-light: #e8d5b8;
   --accent-pale: #f7f0e4;
-  --border: rgba(26,24,20,0.11);
-  --border-strong: rgba(26,24,20,0.22);
-  --shadow: 3px 3px 0 rgba(26,24,20,0.10);
-  --conflict: #b03030;
-  --conflict-pale: rgba(176,48,48,0.06);
-  --confirm: #2a6e52;
-  --confirm-pale: rgba(42,110,82,0.07);
+  --border: rgba(26,20,16,0.11);
+  --border-strong: rgba(26,20,16,0.22);
+  --shadow: 3px 3px 0 rgba(26,20,16,0.08);
+  --red: #b03030;
+  --red-pale: rgba(176,48,48,0.07);
+  --green: #2a6e52;
+  --green-pale: rgba(42,110,82,0.07);
   --font-serif: 'Noto Serif SC', serif;
   --font-sans: 'Noto Sans SC', sans-serif;
   --font-hand: 'Caveat', cursive;
@@ -33,12 +33,12 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   min-height: 100vh;
-  background-image: radial-gradient(circle, rgba(26,24,20,0.032) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(26,20,16,0.03) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 /* ── EMPTY STATE ── */
-.empty-state {
+.empty {
   min-height: 100vh;
   display: flex; align-items: center; justify-content: center;
   padding: 40px 20px;
@@ -47,582 +47,409 @@ body {
   background: white;
   border: 1.5px solid var(--border-strong);
   box-shadow: var(--shadow);
-  width: 100%; max-width: 560px;
+  width: 100%; max-width: 520px;
   padding: 40px 44px;
 }
-.empty-brand {
-  font-family: var(--font-hand);
-  font-size: 22px; color: var(--accent);
-  margin-bottom: 16px;
-}
-.empty-title {
-  font-family: var(--font-serif);
-  font-size: 22px; line-height: 1.4;
-  margin-bottom: 10px;
-}
-.empty-sub {
-  font-size: 13px; color: var(--ink-muted);
-  line-height: 1.7; margin-bottom: 28px;
-}
+.empty-brand { font-family: var(--font-hand); font-size: 22px; color: var(--accent); margin-bottom: 16px; }
+.empty-title { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; margin-bottom: 10px; }
+.empty-sub { font-size: 13px; color: var(--ink-muted); line-height: 1.8; margin-bottom: 28px; }
 .code-block {
   background: var(--ink); color: var(--cream);
-  padding: 16px 18px;
-  font-family: var(--font-mono); font-size: 12px;
-  line-height: 1.8; margin-bottom: 20px;
+  padding: 14px 16px; font-family: var(--font-mono);
+  font-size: 11px; line-height: 1.9; margin-bottom: 20px;
 }
 .code-block .kw { color: var(--accent-light); }
-.code-block .cm { color: rgba(245,240,232,0.4); }
-
-.paste-area-label {
-  font-family: var(--font-mono); font-size: 9px;
-  text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--ink-muted); margin-bottom: 6px;
-}
+.code-block .cm { color: rgba(245,240,232,0.38); }
+.paste-label { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 6px; }
 .paste-area {
-  width: 100%;
-  font-family: var(--font-mono); font-size: 11px;
-  padding: 10px 12px;
-  border: 1.5px solid var(--border);
+  width: 100%; font-family: var(--font-mono); font-size: 11px;
+  padding: 10px 12px; border: 1.5px solid var(--border);
   background: var(--cream); color: var(--ink);
-  outline: none; resize: none; height: 100px;
-  line-height: 1.6;
+  outline: none; resize: none; height: 110px; line-height: 1.6;
   transition: border-color 0.15s;
 }
 .paste-area:focus { border-color: var(--accent); }
 .paste-area::placeholder { color: var(--ink-muted); }
 .render-btn {
   width: 100%; margin-top: 8px;
-  font-family: var(--font-mono); font-size: 11px;
-  padding: 13px; background: var(--accent);
-  border: none; color: white; cursor: pointer;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  transition: background 0.15s; box-shadow: var(--shadow);
+  font-family: var(--font-mono); font-size: 11px; padding: 13px;
+  background: var(--accent); border: none; color: white;
+  cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: var(--shadow); transition: background 0.15s;
 }
 .render-btn:hover { background: var(--ink); }
 
-/* ── CANVAS LAYOUT ── */
+/* ── CANVAS ── */
 .canvas { display: none; }
 .canvas.active { display: block; }
 
 /* Topbar */
 .topbar {
   position: sticky; top: 0; z-index: 100;
-  background: var(--cream);
-  border-bottom: 1.5px solid var(--border);
+  background: var(--cream); border-bottom: 1.5px solid var(--border);
   height: 48px; display: flex; align-items: center;
-  padding: 0 20px; gap: 14px;
+  padding: 0 24px; gap: 14px;
 }
 .tb-brand { font-family: var(--font-hand); font-size: 18px; color: var(--accent); flex-shrink: 0; }
-.tb-sep { width: 1px; height: 18px; background: var(--border); }
+.tb-sep { width: 1px; height: 16px; background: var(--border); }
 .tb-paper { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
-.tb-profile { font-size: 11px; color: var(--ink-light); flex-shrink: 0; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tb-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.tb-profile { font-size: 11px; color: var(--ink-light); flex-shrink: 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-date { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); flex-shrink: 0; }
 .tbtn {
-  font-family: var(--font-mono); font-size: 9px;
-  padding: 5px 10px; border: 1.5px solid var(--border);
-  background: transparent; color: var(--ink-light);
-  cursor: pointer; letter-spacing: 0.04em; text-transform: uppercase;
-  transition: all 0.15s; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 9px; padding: 5px 10px;
+  border: 1.5px solid var(--border); background: transparent;
+  color: var(--ink-light); cursor: pointer; letter-spacing: 0.04em;
+  text-transform: uppercase; transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
 }
 .tbtn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 
-/* Relevance banner */
-.relevance-bar {
-  padding: 8px 20px; font-size: 12px;
-  display: flex; align-items: center; gap: 10px;
-  border-bottom: 1.5px solid var(--border);
-}
-.relevance-bar.high { background: var(--confirm-pale); }
-.relevance-bar.medium { background: var(--accent-pale); }
-.relevance-bar.low { background: var(--conflict-pale); }
-.rel-badge {
-  font-family: var(--font-mono); font-size: 9px;
-  text-transform: uppercase; letter-spacing: 0.08em;
-  padding: 3px 8px; flex-shrink: 0;
-}
-.rel-badge.high { background: var(--confirm); color: white; }
-.rel-badge.medium { background: var(--accent); color: white; }
-.rel-badge.low { background: var(--conflict); color: white; }
-.rel-reason { color: var(--ink-light); }
+/* Main layout */
+.canvas-body { max-width: 960px; margin: 0 auto; padding: 40px 32px 80px; }
 
-/* Two-col layout */
-.canvas-body {
-  display: grid;
-  grid-template-columns: 1fr 420px;
-  min-height: calc(100vh - 48px);
+/* Act header */
+.act-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 20px; margin-top: 48px;
 }
-
-/* Left: paper */
-.paper-col {
-  border-right: 1.5px solid var(--border);
-  overflow-y: auto; padding: 40px 44px;
+.act-header:first-child { margin-top: 0; }
+.act-num {
+  font-family: var(--font-hand); font-size: 32px; color: var(--accent);
+  line-height: 1; flex-shrink: 0;
 }
-.paper-col-title { font-family: var(--font-serif); font-size: 20px; line-height: 1.5; margin-bottom: 6px; }
-.paper-col-authors { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); margin-bottom: 24px; }
-.paper-divider { height: 1.5px; background: var(--border); margin-bottom: 24px; }
-.paper-text { font-family: var(--font-serif); font-size: 14px; line-height: 1.95; color: var(--ink); }
-.paper-text p { margin-bottom: 16px; }
-.paper-sec { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-muted); margin: 28px 0 12px; }
+.act-title { font-family: var(--font-serif); font-size: 18px; color: var(--ink); }
+.act-subtitle { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-left: auto; }
+.act-divider { height: 1.5px; background: var(--border); margin-bottom: 24px; }
 
-/* Profile read chip */
-.profile-chip {
-  display: flex; align-items: flex-start; gap: 10px;
+/* Cards */
+.card {
+  background: white; border: 1.5px solid var(--border);
+  box-shadow: var(--shadow); padding: 18px 22px;
+  margin-bottom: 12px;
+}
+.card-label {
+  font-family: var(--font-mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.card-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-muted); flex-shrink: 0; }
+.card-dot.orange { background: var(--accent); }
+.card-dot.red { background: var(--red); }
+.card-dot.green { background: var(--green); }
+.card-text { font-family: var(--font-serif); font-size: 14px; line-height: 1.85; color: var(--ink); }
+.card-mono { font-family: var(--font-mono); font-size: 12px; line-height: 1.9; color: var(--ink-light); }
+
+/* Two-col for act1 */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+/* Collision card */
+.collision-card {
+  background: white; border: 1.5px solid var(--border);
+  box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
+}
+.collision-row { display: grid; grid-template-columns: 1fr 1fr; }
+.col-before {
+  padding: 18px 22px;
+  background: var(--red-pale);
+  border-right: 1.5px solid rgba(176,48,48,0.15);
+}
+.col-after { padding: 18px 22px; }
+.col-label {
+  font-family: var(--font-mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.col-before .col-label { color: var(--red); }
+.col-after .col-label { color: var(--ink-muted); }
+.col-before .col-text {
+  font-family: var(--font-serif); font-size: 13px; line-height: 1.8;
+  color: var(--red); text-decoration: line-through; opacity: 0.75;
+}
+.col-after .col-text { font-family: var(--font-serif); font-size: 13px; line-height: 1.8; color: var(--ink); }
+.friction-row {
+  padding: 14px 22px; border-top: 1.5px solid var(--border);
+  background: var(--cream);
+}
+.friction-label {
+  font-family: var(--font-mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 6px;
+}
+.friction-text { font-family: var(--font-serif); font-size: 13px; line-height: 1.8; color: var(--ink-light); }
+
+/* Stance badge */
+.stance-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.stance-badge {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 5px 12px;
+}
+.stance-badge.agree { background: var(--green); color: white; }
+.stance-badge.unsure { background: var(--accent); color: white; }
+.stance-badge.disagree { background: var(--red); color: white; }
+.stance-reason { font-size: 13px; color: var(--ink-light); font-family: var(--font-serif); line-height: 1.7; flex: 1; }
+
+/* Probe exchange */
+.probe-item { margin-bottom: 10px; }
+.probe-q { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); margin-bottom: 4px; }
+.probe-q::before { content: 'AI → '; }
+.probe-a { font-family: var(--font-serif); font-size: 13px; line-height: 1.8; color: var(--ink); padding-left: 12px; border-left: 2px solid var(--border-strong); }
+
+/* Reconstruction before/after */
+.recon-card {
+  background: white; border: 1.5px solid var(--border);
+  box-shadow: var(--shadow); overflow: hidden; margin-bottom: 12px;
+}
+.recon-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.recon-before {
+  padding: 18px 22px;
+  background: var(--red-pale);
+  border-right: 1.5px solid rgba(176,48,48,0.15);
+}
+.recon-after { padding: 18px 22px; background: var(--green-pale); }
+.recon-label {
+  font-family: var(--font-mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.recon-before .recon-label { color: var(--red); }
+.recon-after .recon-label { color: var(--green); }
+.recon-text { font-family: var(--font-serif); font-size: 13px; line-height: 1.85; color: var(--ink); }
+.recon-delta {
+  padding: 16px 22px; border-top: 1.5px solid var(--border);
   background: var(--ink); color: var(--cream);
-  padding: 10px 14px; margin-bottom: 24px; font-size: 12px; line-height: 1.6;
 }
-.profile-chip-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
-.profile-chip-text { color: rgba(245,240,232,0.8); }
-.profile-chip-text strong { color: var(--cream); }
-
-/* Right: sensemaking results */
-.results-col { background: white; overflow-y: auto; }
-
-/* Result sections */
-.r-section { border-bottom: 1.5px solid var(--border); }
-.r-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 11px 16px; background: var(--cream);
-  border-bottom: 1px solid var(--border);
+.recon-delta-label {
+  font-family: var(--font-hand); font-size: 15px; color: var(--accent-light); margin-bottom: 8px;
 }
-.r-label {
-  font-family: var(--font-mono); font-size: 9px;
-  text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--ink-muted); display: flex; align-items: center; gap: 6px;
+.recon-delta-text { font-family: var(--font-serif); font-size: 14px; line-height: 1.85; }
+
+/* One change */
+.one-change {
+  background: white; border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow); padding: 20px 22px;
 }
-.r-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; }
-.r-dot.green { background: var(--confirm); }
-.r-dot.red { background: var(--conflict); }
-.r-dot.orange { background: var(--accent); }
-.r-body { padding: 14px 16px; }
-
-/* Paper type */
-.type-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--ink); color: var(--accent-light);
-  font-family: var(--font-mono); font-size: 9px;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  padding: 4px 10px; margin-bottom: 8px;
+.one-change-label {
+  font-family: var(--font-mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--green); margin-bottom: 10px;
 }
-.type-reason { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+.one-change-text { font-family: var(--font-serif); font-size: 15px; line-height: 1.85; color: var(--ink); }
 
-/* Claims */
-.claim { padding: 9px 12px; background: var(--cream); border: 1px solid var(--border); margin-bottom: 7px; font-family: var(--font-serif); font-size: 13px; line-height: 1.7; color: var(--ink); }
-.claim.central { border-left: 3px solid var(--accent); }
+/* Fade in */
+.fade-in { animation: fi 0.35s ease; }
+@keyframes fi { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
 
-/* Learning loop */
-.loop-step { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; background: var(--cream); border: 1px solid var(--border); margin-bottom: -1px; }
-.loop-n { font-family: var(--font-hand); font-size: 18px; color: var(--accent); flex-shrink: 0; line-height: 1.2; }
-.loop-actor { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 2px; }
-.loop-action { font-size: 12px; line-height: 1.6; color: var(--ink); }
-.loop-arrow { text-align: center; font-size: 12px; color: var(--ink-muted); padding: 3px 0; }
-
-/* Pedagogy */
-.pedagogy-tag {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px; background: var(--accent-pale);
-  border: 1px solid var(--accent-light);
-  font-family: var(--font-mono); font-size: 10px;
-  color: var(--accent); margin-bottom: 8px; letter-spacing: 0.04em;
-}
-.pedagogy-explicit { font-family: var(--font-mono); font-size: 9px; color: var(--ink-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
-.pedagogy-note { font-size: 12px; color: var(--ink-light); line-height: 1.6; }
-
-/* Pipeline */
-.pipeline-text { font-family: var(--font-mono); font-size: 11px; color: var(--ink-light); line-height: 1.8; background: var(--cream); padding: 10px 12px; border: 1px solid var(--border); }
-
-/* Human roles */
-.role-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.role-card { padding: 9px 10px; background: var(--cream); border: 1px solid var(--border); }
-.role-title { font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 4px; }
-.role-desc { font-size: 11px; line-height: 1.5; color: var(--ink-light); }
-
-/* Conflicts */
-.conflict-card { border: 1.5px solid var(--border); margin-bottom: 10px; background: white; overflow: hidden; }
-.conflict-schema { padding: 9px 12px; font-size: 12px; color: var(--ink-muted); text-decoration: line-through; font-family: var(--font-serif); background: var(--conflict-pale); border-bottom: 1px solid var(--border); line-height: 1.6; }
-.conflict-finding { padding: 9px 12px; font-size: 13px; color: var(--ink); font-family: var(--font-serif); line-height: 1.6; border-bottom: 1px solid var(--border); }
-.conflict-impl { padding: 8px 12px; font-size: 11px; color: var(--ink-light); background: var(--cream); line-height: 1.5; }
-.conflict-impl-label { font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 2px; }
-
-.no-conflict { padding: 12px; font-size: 12px; color: var(--ink-muted); font-style: italic; line-height: 1.6; background: var(--cream); border: 1px dashed var(--border); }
-
-/* Productization */
-.prod-row { display: flex; flex-direction: column; gap: 8px; }
-.prod-item { padding: 10px 12px; background: var(--cream); border: 1px solid var(--border); }
-.prod-item-label { font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px; }
-.prod-item-text { font-size: 12px; line-height: 1.6; color: var(--ink); }
-
-/* Decisions */
-.decision-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.decision-card { padding: 10px 12px; border: 1px solid var(--border); background: var(--cream); }
-.decision-label { font-family: var(--font-mono); font-size: 8px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
-.decision-label.do { color: var(--confirm); }
-.decision-label.pause { color: var(--accent); }
-.decision-label.rethink { color: var(--conflict); }
-.decision-text { font-size: 11px; line-height: 1.6; color: var(--ink-light); }
-
-/* Questions */
-.q-item { display: flex; gap: 8px; padding: 9px 12px; background: var(--cream); border: 1px solid var(--border); margin-bottom: 7px; font-size: 12px; line-height: 1.6; color: var(--ink); }
-.q-glyph { font-family: var(--font-hand); font-size: 18px; color: var(--accent); flex-shrink: 0; line-height: 1.2; }
-
-/* Takeaway */
-.takeaway-box { background: var(--ink); color: var(--cream); padding: 18px 16px; }
-.takeaway-label { font-family: var(--font-hand); font-size: 15px; color: var(--accent-light); margin-bottom: 8px; }
-.takeaway-text { font-family: var(--font-serif); font-size: 15px; line-height: 1.8; }
-
-/* User reconstruction */
-.reconstruction-area {
-  width: 100%; font-family: var(--font-serif); font-size: 13px;
-  padding: 12px; border: 1.5px solid var(--border);
-  background: white; color: var(--ink); outline: none;
-  resize: none; min-height: 100px; line-height: 1.8;
-  transition: border-color 0.15s;
-}
-.reconstruction-area:focus { border-color: var(--accent); }
-.reconstruction-area::placeholder { color: var(--ink-muted); font-style: italic; }
-.reconstruction-hint { font-size: 11px; color: var(--ink-muted); margin-top: 6px; line-height: 1.5; }
-
-/* Anim */
-.fade-in { animation: fi 0.3s ease; }
-@keyframes fi { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); }
 </style>
 </head>
 <body>
 
-<!-- ═══ EMPTY STATE ═══ -->
-<div class="empty-state" id="empty-state">
+<!-- EMPTY STATE -->
+<div class="empty" id="empty">
   <div class="empty-card">
     <div class="empty-brand">Sensemaking Canvas</div>
-    <div class="empty-title">粘贴 Claude 的分析结果</div>
+    <div class="empty-title">认知轨迹可视化</div>
     <div class="empty-sub">
-      在聊天窗口发送 <code style="font-family:var(--font-mono);background:var(--ink);color:var(--accent-light);padding:1px 5px;font-size:11px">/sensemaking</code> 指令，把 Claude 返回的 JSON 粘贴到这里，Canvas 自动渲染。
+      在 Claude 对话窗口完成三幕 sensemaking 对话，把最后输出的 JSON 粘贴到这里。
     </div>
-
     <div class="code-block">
 <span class="kw">/sensemaking</span>
-<span class="cm">↓ 加上你的profile（一句话）</span>
+<span class="cm">profile: 初中数学老师，做 proof 反馈工具</span>
 
-profile: 数学老师，想做proof反馈工具，熟悉scaffolding
-<span class="cm">↓ 再粘贴论文全文</span>
-
-[论文全文...]
+<span class="cm">[粘贴论文全文]</span>
     </div>
-
-    <div class="paste-area-label">粘贴 Claude 返回的 JSON</div>
-    <textarea class="paste-area" id="json-input" placeholder='{"profile_read":"...","paper_type":"...","claims":[...],...}'></textarea>
-
-    <div style="margin-top:12px;margin-bottom:8px">
-      <div class="paste-area-label" style="margin-bottom:6px">论文原文（可选，用于左侧阅读）</div>
-      <textarea class="paste-area" id="paper-input" placeholder="粘贴论文全文，左侧可以边看边对照结果。不填也可以直接渲染。" style="height:70px"></textarea>
-    </div>
-
-    <button class="render-btn" onclick="renderCanvas()">渲染 Canvas →</button>
+    <div class="paste-label">粘贴 Claude 最终输出的 JSON</div>
+    <textarea class="paste-area" id="json-input" placeholder='{"meta":{...},"act1_comprehension":{...},"act2_collision":{...},"act3_reconstruction":{...}}'></textarea>
+    <button class="render-btn" onclick="render()">渲染认知轨迹 →</button>
   </div>
 </div>
 
-<!-- ═══ CANVAS ═══ -->
+<!-- CANVAS -->
 <div class="canvas" id="canvas">
-
-  <header class="topbar">
+  <div class="topbar">
     <div class="tb-brand">Sensemaking Canvas</div>
     <div class="tb-sep"></div>
     <div class="tb-paper" id="tb-paper">—</div>
     <div class="tb-sep"></div>
     <div class="tb-profile" id="tb-profile">—</div>
-    <div class="tb-btns">
-      <button class="tbtn" onclick="updateJSON()">更新 JSON</button>
-      <button class="tbtn" onclick="resetCanvas()">重置</button>
-    </div>
-  </header>
-
-  <div id="relevance-bar" class="relevance-bar" style="display:none">
-    <div class="rel-badge" id="rel-badge">—</div>
-    <div class="rel-reason" id="rel-reason">—</div>
-  </div>
-
-  <div class="canvas-body">
-
-    <!-- LEFT: PAPER -->
-    <div class="paper-col" id="paper-col">
-      <div class="profile-chip" id="profile-chip">
-        <div class="profile-chip-icon">👤</div>
-        <div class="profile-chip-text" id="profile-chip-text">—</div>
-      </div>
-      <div class="paper-col-title" id="paper-col-title" style="display:none"></div>
-      <div class="paper-col-authors" id="paper-col-authors" style="display:none"></div>
-      <div class="paper-divider" id="paper-divider" style="display:none"></div>
-      <div class="paper-text" id="paper-text">
-        <div style="color:var(--ink-muted);font-size:13px;line-height:1.7;font-style:italic">
-          如果你粘贴了论文原文，它会显示在这里。<br>
-          可以一边看结果，一边对照原文阅读。
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT: RESULTS -->
-    <div class="results-col" id="results-col">
-      <!-- Dynamically rendered -->
-    </div>
-
-  </div>
-</div>
-
-<!-- UPDATE MODAL -->
-<div id="update-modal" style="display:none;position:fixed;inset:0;background:rgba(26,24,20,0.5);z-index:200;display:none;align-items:center;justify-content:center">
-  <div style="background:white;width:520px;max-width:90vw;padding:28px;border:1.5px solid var(--border-strong);box-shadow:6px 6px 0 rgba(26,24,20,0.12)">
-    <div style="font-family:var(--font-serif);font-size:18px;margin-bottom:16px">更新 JSON</div>
-    <textarea class="paste-area" id="update-json-input" placeholder="粘贴新的 JSON..." style="margin-bottom:8px"></textarea>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button class="tbtn" onclick="closeUpdateModal()">取消</button>
-      <button class="render-btn" style="width:auto;padding:9px 20px" onclick="applyUpdate()">应用 →</button>
+    <div class="tb-sep"></div>
+    <div class="tb-date" id="tb-date">—</div>
+    <div style="margin-left:auto;display:flex;gap:6px">
+      <button class="tbtn" onclick="reset()">重置</button>
     </div>
   </div>
+  <div class="canvas-body" id="canvas-body"></div>
 </div>
 
 <script>
-let currentData = {};
-
-function renderCanvas() {
-  const jsonRaw = document.getElementById('json-input').value.trim();
-  const paperRaw = document.getElementById('paper-input').value.trim();
-
-  if (!jsonRaw) return;
-
-  let data;
+function render() {
+  const raw = document.getElementById('json-input').value.trim();
+  if (!raw) return;
+  let d;
   try {
-    data = JSON.parse(jsonRaw.replace(/```json|```/g,'').trim());
+    d = JSON.parse(raw.replace(/```json|```/g, '').trim());
   } catch(e) {
-    alert('JSON 格式有误。\n\n请直接粘贴 Claude 返回的 { } 部分，不要包含其他文字。\n\n错误：' + e.message);
+    alert('JSON 格式有误：' + e.message);
     return;
   }
-
-  currentData = data;
-
-  // Switch views
-  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('empty').style.display = 'none';
   document.getElementById('canvas').classList.add('active');
-
-  // Topbar
-  document.getElementById('tb-paper').textContent = data.paper_title || '论文';
-  document.getElementById('tb-profile').textContent = data.profile_read || '—';
-
-  // Profile chip
-  document.getElementById('profile-chip-text').innerHTML =
-    `<strong>Claude 读到的 profile：</strong>${esc(data.profile_read || '—')}`;
-
-  // Relevance bar
-  if (data.relevance) {
-    const bar = document.getElementById('relevance-bar');
-    const badge = document.getElementById('rel-badge');
-    const reason = document.getElementById('rel-reason');
-    const score = (data.relevance.score || 'medium').toLowerCase();
-    bar.className = `relevance-bar ${score}`;
-    bar.style.display = 'flex';
-    badge.className = `rel-badge ${score}`;
-    badge.textContent = { high:'高相关', medium:'中等相关', low:'低相关' }[score] || score;
-    reason.textContent = data.relevance.reason || '';
-  }
-
-  // Paper text
-  if (paperRaw) {
-    renderPaperText(paperRaw);
-  }
-
-  // Render results
-  renderResults(data);
+  buildCanvas(d);
 }
 
-function renderPaperText(text) {
-  const el = document.getElementById('paper-text');
-  const paras = text.split(/\n\s*\n/).filter(p => p.trim());
-  el.innerHTML = paras.map(p => {
-    const t = p.trim();
-    if (t.length < 80 && /^(abstract|introduction|background|related work|method|result|discussion|conclusion|reference|摘要|引言|背景|方法|结果|讨论|结论|参考)/i.test(t)) {
-      return `<div class="paper-sec">${t}</div>`;
+function buildCanvas(d) {
+  const meta = d.meta || {};
+  const a1 = d.act1_comprehension || {};
+  const a2 = d.act2_collision || {};
+  const a3 = d.act3_reconstruction || {};
+
+  document.getElementById('tb-paper').textContent = meta.paper_title || '—';
+  document.getElementById('tb-profile').textContent = meta.profile_read || '—';
+  document.getElementById('tb-date').textContent = meta.session_date || '—';
+
+  const body = document.getElementById('canvas-body');
+  body.innerHTML = '';
+
+  // ── ACT 1 ──
+  body.appendChild(actHeader('一', '理解', 'Comprehension'));
+
+  if (a1.core_claim) {
+    body.appendChild(card('核心主张', 'orange', a1.core_claim, 'serif'));
+  }
+
+  if (a1.learning_mechanism || a1.user_perspective) {
+    const row = el('div', 'two-col fade-in');
+    if (a1.learning_mechanism) row.appendChild(card('学习机制', 'orange', a1.learning_mechanism, 'mono', true));
+    if (a1.user_perspective) row.appendChild(card('从你的视角', 'orange', a1.user_perspective, 'serif', true));
+    body.appendChild(row);
+  }
+
+  // ── ACT 2 ──
+  body.appendChild(actHeader('二', '冲突', 'Collision'));
+
+  if (a2.user_schema_before || a2.paper_challenge) {
+    const cc = el('div', 'collision-card fade-in');
+    const row = el('div', 'collision-row');
+
+    const before = el('div', 'col-before');
+    before.innerHTML = `
+      <div class="col-label"><span class="card-dot red"></span>你原来的认知</div>
+      <div class="col-text">${esc(a2.user_schema_before || '—')}</div>`;
+
+    const after = el('div', 'col-after');
+    after.innerHTML = `
+      <div class="col-label"><span class="card-dot orange"></span>Paper 挑战</div>
+      <div class="col-text">${esc(a2.paper_challenge || '—')}</div>`;
+
+    row.appendChild(before);
+    row.appendChild(after);
+    cc.appendChild(row);
+
+    if (a2.friction) {
+      const fr = el('div', 'friction-row');
+      fr.innerHTML = `<div class="friction-label">摩擦点</div><div class="friction-text">${esc(a2.friction)}</div>`;
+      cc.appendChild(fr);
     }
-    return `<p>${t}</p>`;
-  }).join('');
+    body.appendChild(cc);
+  }
+
+  if (a2.user_stance || a2.user_reasoning) {
+    const stanceCard = el('div', 'card fade-in');
+    const stanceLabel = el('div', 'card-label');
+    stanceLabel.innerHTML = `<span class="card-dot red"></span>你的立场`;
+    stanceCard.appendChild(stanceLabel);
+
+    const stanceRow = el('div', 'stance-row');
+    if (a2.user_stance) {
+      const badge = el('div', 'stance-badge ' + (a2.user_stance || 'unsure'));
+      const labels = { agree: '同意', unsure: '不确定', disagree: '不同意' };
+      badge.textContent = labels[a2.user_stance] || a2.user_stance;
+      stanceRow.appendChild(badge);
+    }
+    if (a2.user_reasoning) {
+      const reason = el('div', 'stance-reason');
+      reason.textContent = a2.user_reasoning;
+      stanceRow.appendChild(reason);
+    }
+    stanceCard.appendChild(stanceRow);
+    body.appendChild(stanceCard);
+  }
+
+  if (a2.probe_exchange && a2.probe_exchange.length) {
+    const pc = el('div', 'card fade-in');
+    const pl = el('div', 'card-label');
+    pl.innerHTML = `<span class="card-dot red"></span>追问过程`;
+    pc.appendChild(pl);
+    a2.probe_exchange.forEach(item => {
+      const pi = el('div', 'probe-item');
+      pi.innerHTML = `
+        <div class="probe-q">${esc(item.probe || '')}</div>
+        <div class="probe-a">${esc(item.response || '')}</div>`;
+      pc.appendChild(pi);
+    });
+    body.appendChild(pc);
+  }
+
+  // ── ACT 3 ──
+  body.appendChild(actHeader('三', '重构', 'Reconstruction'));
+
+  if (a3.before || a3.after) {
+    const rc = el('div', 'recon-card fade-in');
+    const grid = el('div', 'recon-grid');
+
+    const rb = el('div', 'recon-before');
+    rb.innerHTML = `<div class="recon-label"><span class="card-dot red"></span>读之前</div><div class="recon-text">${esc(a3.before || '—')}</div>`;
+
+    const ra = el('div', 'recon-after');
+    ra.innerHTML = `<div class="recon-label"><span class="card-dot green"></span>读之后</div><div class="recon-text">${esc(a3.after || '—')}</div>`;
+
+    grid.appendChild(rb);
+    grid.appendChild(ra);
+    rc.appendChild(grid);
+
+    if (a3.delta) {
+      const delta = el('div', 'recon-delta');
+      delta.innerHTML = `<div class="recon-delta-label">认知 delta</div><div class="recon-delta-text">${esc(a3.delta)}</div>`;
+      rc.appendChild(delta);
+    }
+    body.appendChild(rc);
+  }
+
+  if (a3.one_change) {
+    const oc = el('div', 'one-change fade-in');
+    oc.innerHTML = `<div class="one-change-label">我打算改变的一件事</div><div class="one-change-text">${esc(a3.one_change)}</div>`;
+    body.appendChild(oc);
+  }
 }
 
-function renderResults(d) {
-  const col = document.getElementById('results-col');
-  col.innerHTML = '';
-
-  const sections = [];
-
-  // Paper type
-  if (d.paper_type) {
-    sections.push(makeSection('论文类型', 'orange', `
-      <div class="type-badge">${esc(d.paper_type)}</div>
-      <div class="type-reason">${esc(d.paper_type_reason || '')}</div>
-    `));
-  }
-
-  // Claims
-  if (d.claims?.length) {
-    sections.push(makeSection('核心主张', 'orange', 
-      d.claims.map(c => `<div class="claim ${c.is_central ? 'central' : ''}">${esc(c.text)}</div>`).join('')
-    ));
-  }
-
-  // Learning loop
-  if (d.learning_loop?.length) {
-    sections.push(makeSection('学习机制', 'orange',
-      d.learning_loop.map((s, i) => `
-        ${i > 0 ? '<div class="loop-arrow">↓</div>' : ''}
-        <div class="loop-step">
-          <div class="loop-n">${s.step}</div>
-          <div>
-            <div class="loop-actor">${esc(s.actor)}</div>
-            <div class="loop-action">${esc(s.action)}</div>
-          </div>
-        </div>`).join('')
-    ));
-  }
-
-  // Pedagogy
-  if (d.pedagogy?.name) {
-    sections.push(makeSection('教学法', 'orange', `
-      <div class="pedagogy-tag">${esc(d.pedagogy.name)}</div>
-      <div class="pedagogy-explicit">${d.pedagogy.explicit ? '✓ 论文显式声明' : '○ 隐含在设计中'}</div>
-      <div class="pedagogy-note">${esc(d.pedagogy.note || '')}</div>
-    `));
-  }
-
-  // System pipeline
-  if (d.system_pipeline) {
-    sections.push(makeSection('系统 Pipeline', 'orange', `
-      <div class="pipeline-text">${esc(d.system_pipeline)}</div>
-    `));
-  }
-
-  // Human roles
-  if (d.human_roles) {
-    sections.push(makeSection('人的角色', 'orange', `
-      <div class="role-grid">
-        <div class="role-card"><div class="role-title">AI</div><div class="role-desc">${esc(d.human_roles.ai || '—')}</div></div>
-        <div class="role-card"><div class="role-title">老师</div><div class="role-desc">${esc(d.human_roles.teacher || '—')}</div></div>
-        <div class="role-card"><div class="role-title">学生</div><div class="role-desc">${esc(d.human_roles.student || '—')}</div></div>
-      </div>
-    `));
-  }
-
-  // Conflicts
-  if (d.conflicts?.length) {
-    sections.push(makeSection('认知冲突', 'red',
-      d.conflicts.map(c => `
-        <div class="conflict-card">
-          <div class="conflict-schema">${esc(c.schema)}</div>
-          <div class="conflict-finding">${esc(c.finding)}</div>
-          <div class="conflict-impl">
-            <div class="conflict-impl-label">对你的项目意味着</div>
-            ${esc(c.implication)}
-          </div>
-        </div>`).join('') +
-      (d.no_conflict_note ? `<div class="no-conflict">${esc(d.no_conflict_note)}</div>` : '')
-    ));
-  } else if (d.no_conflict_note) {
-    sections.push(makeSection('认知冲突', 'orange', `
-      <div class="no-conflict">${esc(d.no_conflict_note)}</div>
-    `));
-  }
-
-  // Productization
-  if (d.productization) {
-    const p = d.productization;
-    sections.push(makeSection('产品化提取', 'green', `
-      <div class="prod-row">
-        <div class="prod-item"><div class="prod-item-label">Feature Seed</div><div class="prod-item-text">${esc(p.feature_seed || '')}</div></div>
-        <div class="prod-item"><div class="prod-item-label">交互模式</div><div class="prod-item-text">${esc(p.interaction_pattern || '')}</div></div>
-        <div class="prod-item"><div class="prod-item-label">可编码的教学逻辑</div><div class="prod-item-text">${esc(p.teachable_logic || '')}</div></div>
-      </div>
-    `));
-  }
-
-  // Decisions
-  if (d.decisions?.length) {
-    const labels = { do:'✅ 开始做', pause:'⏸ 重新考虑', rethink:'🔄 重新设计' };
-    sections.push(makeSection('可做的决定', 'green', `
-      <div class="decision-grid">
-        ${d.decisions.map(dec => `
-          <div class="decision-card">
-            <div class="decision-label ${dec.type}">${labels[dec.type] || dec.type}</div>
-            <div class="decision-text">${esc(dec.text)}</div>
-          </div>`).join('')}
-      </div>
-    `));
-  }
-
-  // Open questions
-  if (d.open_questions?.length) {
-    sections.push(makeSection('留下的好问题', '', 
-      d.open_questions.map(q => `
-        <div class="q-item"><div class="q-glyph">?</div><div>${esc(q)}</div></div>
-      `).join('')
-    ));
-  }
-
-  // Takeaway
-  if (d.takeaway) {
-    sections.push(makeSection('一句话带走', 'green', `
-      <div class="takeaway-box">
-        <div class="takeaway-label">我从这篇论文带走的</div>
-        <div class="takeaway-text">${esc(d.takeaway)}</div>
-      </div>
-    `));
-  }
-
-  // User reconstruction (always last, editable)
-  sections.push(makeSection('我的读后重构（自己写）', '', `
-    <textarea class="reconstruction-area" placeholder="读完之后，用自己的话写下认知重构。&#10;&#10;格式参考：我原来以为…，这篇paper让我看到…，所以我打算…"></textarea>
-    <div class="reconstruction-hint">这是你自己的空间，不会被发送给任何人。</div>
-  `, false));
-
-  sections.forEach(s => col.appendChild(s));
-}
-
-function makeSection(label, dotColor, content, hasDot = true) {
-  const el = document.createElement('div');
-  el.className = 'r-section fade-in';
-  el.innerHTML = `
-    <div class="r-head">
-      <div class="r-label">
-        ${hasDot ? `<div class="r-dot ${dotColor}"></div>` : ''}
-        ${label}
-      </div>
+function actHeader(num, title, sub) {
+  const wrap = el('div', '');
+  wrap.innerHTML = `
+    <div class="act-header fade-in">
+      <div class="act-num">${num}</div>
+      <div class="act-title">${title}</div>
+      <div class="act-subtitle">${sub}</div>
     </div>
-    <div class="r-body">${content}</div>
-  `;
-  return el;
+    <div class="act-divider"></div>`;
+  return wrap;
+}
+
+function card(label, dot, text, type, noWrap) {
+  const c = el('div', 'card fade-in');
+  c.innerHTML = `<div class="card-label"><span class="card-dot ${dot}"></span>${label}</div>
+    <div class="${type === 'mono' ? 'card-mono' : 'card-text'}">${esc(text)}</div>`;
+  return c;
+}
+
+function el(tag, cls) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  return e;
 }
 
 function esc(t) {
-  return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+  return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
 }
 
-function updateJSON() {
-  const modal = document.getElementById('update-modal');
-  modal.style.display = 'flex';
-}
-function closeUpdateModal() {
-  document.getElementById('update-modal').style.display = 'none';
-}
-function applyUpdate() {
-  const raw = document.getElementById('update-json-input').value.trim();
-  if (!raw) return;
-  try {
-    const data = JSON.parse(raw.replace(/```json|```/g,'').trim());
-    currentData = { ...currentData, ...data };
-    renderResults(currentData);
-    closeUpdateModal();
-  } catch(e) {
-    alert('JSON 格式有误：' + e.message);
-  }
-}
-
-function resetCanvas() {
+function reset() {
   if (confirm('重置会清除所有内容，确定吗？')) location.reload();
 }
 </script>

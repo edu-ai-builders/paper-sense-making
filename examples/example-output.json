@@ -1,102 +1,38 @@
 {
-  "_meta": {
-    "paper": "From Code-Centric to Concept-Centric: Teaching NLP with LLM-Assisted Vibe Coding",
-    "profile_given": "EdTech创业者兼教育学博士，构建edu-ai-builders skill pipeline，熟悉learning sciences，正在做AI教育内容创作，对vibe coding话题有直接内容和产品兴趣",
-    "note": "此为真实运行结果，paper 为 arXiv:2602.01919v1"
+  "meta": {
+    "paper_title": "Vibe Researching as Wolf Coming: Can AI Agents with Skills Replace or Augment Social Scientists?",
+    "profile_read": "EdTech 创业者兼教育学博士，正在构建 edu-ai-builders skill pipeline，核心 mission 是把 AI 和学习科学结合，帮助教育工作者和研究者更有效地使用 AI。",
+    "session_date": "2026-03-19"
   },
 
-  "profile_read": "EdTech创业者兼教育学博士，构建edu-ai-builders skill pipeline，熟悉scaffolding/ZPD等学习科学框架，正在做AI教育内容创作，对'vibe coding'话题本身有直接的创作和产品兴趣",
-
-  "paper_title": "From Code-Centric to Concept-Centric: Teaching NLP with LLM-Assisted Vibe Coding",
-
-  "paper_type": "EdTech Design",
-  "paper_type_reason": "设计并评估了一个完整的教学框架（Vibe Coding），有课程实施细节、评估结构和学生反馈数据，是典型的教学设计研究",
-
-  "relevance": {
-    "score": "High",
-    "reason": "你本人在做vibe coding内容创作，这篇paper提供了vibe coding作为正式教学法的学术背书和结构化框架，直接可用于内容和产品设计"
+  "act1_comprehension": {
+    "core_claim": "AI agents 的 delegation boundary 是认知维度的，不是阶段维度的——在研究 pipeline 的每个阶段里，可编码、低隐性知识的任务可以授权给 AI，但涉及理论原创性和领域隐性知识的任务无法授权。过度授权会产生 verification gap：用户如果从未亲自做过某件事，就无法判断 AI 做得对不对。",
+    "learning_mechanism": "研究者授权 AI 执行任务 → AI 生成选项和草稿 → 研究者评估、选择、修订 → 但如果研究者从未掌握执行能力，评估就失效了",
+    "user_perspective": "你正在构建的 edu-ai-builders skill pipeline 和 Zhang 研究的 scholar-skill 在架构上高度同构——都是把复杂工作流分解成专项 skill，降低用户执行门槛。这篇 paper 直接质问：你的 skill 帮用户做得更快，但有没有可能同时在帮用户绕过他们本应建立的能力？"
   },
 
-  "claims": [
-    {
-      "text": "把评分权重从代码质量转移到反思性问答（50%），是让学生真正投入概念理解的关键杠杆——assessment drives learning，考什么学生就学什么",
-      "is_central": true
-    },
-    {
-      "text": "强制prompt logging既是问责机制也是元认知scaffold：学生记录自己怎么跟LLM交互，这个过程本身就是学习",
-      "is_central": true
-    },
-    {
-      "text": "LLM没有消除时间压力，只是把它从debug转移到了理解、验证、记录AI输出——时间瓶颈换了位置但没有消失",
-      "is_central": false
-    },
-    {
-      "text": "核心悖论：学生需要已有领域知识才能验证LLM输出，但传统上这个知识是通过动手实现来获得的——bootstrapping problem",
-      "is_central": false
-    }
-  ],
-
-  "learning_loop": [
-    {"step": 1, "actor": "学习者", "action": "听概念讲解，理解NLP理论"},
-    {"step": 2, "actor": "学习者", "action": "用自然语言向LLM描述任务，生成代码，记录prompt log"},
-    {"step": 3, "actor": "学习者", "action": "验证LLM输出是否正确，修改或追问"},
-    {"step": 4, "actor": "学习者", "action": "完成反思性问答，用自己的话解释概念、分析结果、评判设计决策"}
-  ],
-
-  "pedagogy": {
-    "name": "Reflection-based Assessment + Metacognitive Scaffolding",
-    "explicit": true,
-    "note": "论文明确引用MacNeil et al.的metacognitive scaffolding框架，评估设计对应Bloom分类法的高阶思维层级（分析、评估、创造）"
+  "act2_collision": {
+    "user_schema_before": "skill pipeline 的价值在于降低门槛、提升效率——让原来做不到的人能做到，让原来做得慢的人做得快。工具越好用，用户受益越大。",
+    "paper_challenge": "速度和覆盖度不等于能力建立。如果用户从未亲手做过某件事——从未手动跑过文献综述、从未自己写过 DiD 分析——他们就无法验证 AI 的输出是否正确。Verification requires the same expertise as production. 一个好用的 skill 可能在提升生产效率的同时，系统性地侵蚀用户的验证能力。",
+    "friction": "你的 skill 设计逻辑是「让用户做到更多」，但 Zhang 的框架说的是「做到更多」和「理解更深」之间存在结构性张力——delegation 不等于 augmentation，当用户把 Type A（理论原创）和 Type B（规划判断）也一起授权出去时，他们获得了输出但失去了判断输出好坏的能力。",
+    "user_stance": "agree",
+    "user_reasoning": "我同意这个冲突是真实的。我一直在想 skill 要有教学性，但我还没有认真想过：如果用户从来没有做过 paper sensemaking，他们能不能判断 AI 的 sensemaking 输出是否准确？可能不能。这让我觉得 skill 的设计需要区分两种用户：一种是已经有能力的用户（skill 帮他们提速），另一种是没有能力的用户（skill 可能在帮他们绕过能力建立）。",
+    "probe_exchange": [
+      {
+        "probe": "你说要区分「有能力」和「没能力」的用户——在你的 skill pipeline 里，目前有没有设计来区分这两类用户？还是说所有人用的是同一套流程？",
+        "response": "目前是同一套流程。我假设用户是 educator 或 researcher，有一定基础，但我没有区分「熟悉 sensemaking」和「完全不知道 sensemaking 是什么」的用户。所有人拿到的是同样的 system prompt 和 canvas。"
+      },
+      {
+        "probe": "所以对于完全不懂 sensemaking 的用户，你的 skill 给他们的是一个他们无法验证的 AI 输出。Zhang 的 paper 说这叫 verification gap。你觉得这个 gap 在你的场景里有多大？",
+        "response": "应该挺大的。如果用户没有 sensemaking 的概念，他们看到 AI 输出的「认知冲突」和「重构」，可能会直接接受，不会质疑。这比 Zhang 说的 DiD 代码还危险——代码跑不出来会报错，但 sensemaking 的质量没有显式的报错机制。"
+      }
+    ]
   },
 
-  "system_pipeline": "讲座概念输入 → LLM生成代码（学生prompt） → 学生验证+修改 → Prompt Log记录 → 反思性问答评估概念理解",
-
-  "human_roles": {
-    "ai": "代码生成引擎，承接实现层，把学生从语法调试中解放出来",
-    "teacher": "设计概念评估问题，设定prompt log标准，在verification环节提供检查点",
-    "student": "概念理解者和AI协作者，负责提问质量、验证正确性、反思学习过程"
-  },
-
-  "conflicts": [
-    {
-      "schema": "让学生用AI写代码，他们就不会真正学到东西——动手实现才能内化概念",
-      "finding": "学生自我报告的概念理解置信度（M=4.00）和engagement（M=4.42）都很高，且89%学生在独立项目中主动使用LLM并展示了策略性判断（何时用、用来做什么）——transfer确实发生了",
-      "implication": "你做的vibe coding教育者内容，不需要防御性地解释'这不是作弊'，而是可以直接讲这个框架的三个结构性条件：sanctioned use + prompt logging + reflection assessment"
-    },
-    {
-      "schema": "prompt logging是个overhead，学生会觉得烦",
-      "finding": "prompt log评分M=3.79是所有指标里最低也最分散（SD=1.13），说明学生对它的价值判断分歧最大——部分学生觉得有用，部分觉得是负担",
-      "implication": "如果你要做一个教育者的vibe coding工具，prompt logging的设计是最值得花心思的UX问题——怎么让记录过程本身有价值而不是overhead"
-    }
-  ],
-
-  "no_conflict_note": "",
-
-  "productization": {
-    "feature_seed": "输入：学生的prompt历史 + 任务要求 → 输出：元认知反馈（你的提问策略变化了吗？这次prompt比上次更精准在哪里？）",
-    "interaction_pattern": "Reflection-gated Completion：学生提交代码后，系统不直接给分，而是先触发一组概念性问题，只有回答完才完成本次lab——把反思嵌入完成流程而不是附加在后面",
-    "teachable_logic": "Assessment-concept alignment原则：评估问题必须对应概念层而非实现层。评估tokenization不问'代码跑通了吗'，问'space-based tokenization在什么情况下会失效，为什么'"
-  },
-
-  "decisions": [
-    {
-      "type": "do",
-      "text": "用这篇paper作为你'vibe coding for educators'内容系列的学术锚点，它提供了三要素框架（sanctioned use / prompt log / reflection assessment）可以直接变成视频结构"
-    },
-    {
-      "type": "pause",
-      "text": "重新考虑把prompt logging设计成强制功能——paper数据显示这是满意度最低、分歧最大的环节，需要先解决'对学生有什么好处'的问题再推给educator用户"
-    },
-    {
-      "type": "rethink",
-      "text": "把vibe coding工具的评估层从'代码输出检查'改成'反思问答触发'——paper最核心的发现是assessment设计才是驱动学习的杠杆，工具设计应该把这个逻辑内建进去"
-    }
-  ],
-
-  "open_questions": [
-    "Bootstrapping problem：学生需要有领域知识才能验证LLM输出，但你的skill pipeline假设老师已经有这个知识——对于完全没有AI背景的老师，谁来验证LLM给他们的教学建议是否正确？",
-    "Prompt log的价值在这篇paper里是假设的而不是被证明的（SD最大、均值最低）——你的sensemaking skill要求用户提供profile，这个profile本身是不是也应该有一个'metacognitive log'来记录用户认知的变化？"
-  ],
-
-  "takeaway": "我原来以为vibe coding是一个需要被解释合法性的边缘实践，这篇paper让我看到它可以是一个有三个结构性条件的正式教学框架，对我的内容创作意味着我可以直接用这个框架讲'怎么在课堂里用AI'而不是一直在解释'用AI不是作弊'"
+  "act3_reconstruction": {
+    "before": "skill 越好用、输出越完整，用户受益越大。降低门槛是核心价值，不需要区分用户是否已经具备底层能力。",
+    "after": "skill 的价值取决于用户是否有能力验证它的输出。对于已经具备底层能力的用户，skill 是真正的 augmentation；对于没有底层能力的用户，skill 可能在制造一个他们无法识别的 verification gap。我的 skill 需要区分这两类用户，或者在设计里加入帮助用户建立验证能力的机制。",
+    "delta": "认知从「工具越好用越好」转变为「工具的价值依赖用户的验证能力」。这不是反对 skill pipeline，而是要在 skill 设计里区分两件事：提升执行效率（对有能力的用户），和帮助建立验证能力（对没有能力的用户）。两件事需要不同的设计逻辑。",
+    "one_change": "在 skill-paper-sensemaking 里加一个「能力校准」环节：在幕一结束后，先问用户对 sensemaking 的熟悉程度，对于不熟悉的用户，在 canvas 里加一个「AI 的判断依据」层，展示 AI 为什么认为存在这个冲突，让用户有机会质疑和验证，而不是直接接受。"
+  }
 }
